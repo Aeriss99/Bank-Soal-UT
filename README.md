@@ -3,12 +3,12 @@
 Website statis (HTML, CSS, JavaScript murni) berisi soal dan kunci jawaban yang sudah dicek ulang untuk tujuh mata kuliah:
 
 - STSI4208 Analisis dan Perancangan Sistem (uraian, Variasi A dan B)
-- STSI4209 Pemrograman Berbasis Web (90 soal)
-- EMBS4207 Perilaku Organisasi (135 soal)
+- STSI4209 Pemrograman Berbasis Web (52 soal, setelah soal ganda dihapus)
+- EMBS4207 Perilaku Organisasi (88 soal, setelah soal ganda dihapus)
 - Proses Bisnis (135 soal)
 - Sistem Informasi Manajemen (135 soal)
 - Kewirausahaan di Era Digital (135 soal)
-- Analisis dan Visualisasi Data (90 soal; PDF tanpa kunci, jawaban dibuat dari analisis dan perhitungan)
+- Analisis dan Visualisasi Data (89 soal; PDF tanpa kunci, jawaban dibuat dari analisis dan perhitungan)
 
 Tidak perlu build, tidak perlu install apa pun.
 
@@ -17,7 +17,8 @@ Tidak perlu build, tidak perlu install apa pun.
 - **Belajar**: kunci jawaban langsung terlihat.
 - **Latihan**: klik pilihan untuk mengecek jawaban, dengan hitungan skor.
 - Pencarian teks atau nomor soal (contoh: `12`).
-- Filter **Dikoreksi** (kunci PDF salah dan sudah diganti) dan **Perlu tinjau** (soal ambigu).
+- Filter **Dikoreksi** (kunci PDF salah dan sudah diganti) dan **Perlu tinjau** (soal ambigu, dilengkapi prompt siap salin untuk Gemini).
+- Soal ganda (sama persis) sudah dihapus; nomor di PDF tetap ditampilkan.
 - Tombol tema di pojok kanan atas: **Otomatis** (ikut HP/laptop), **Terang**, atau **Gelap**. Pilihan tersimpan di browser.
 
 ## Deploy ke GitHub Pages

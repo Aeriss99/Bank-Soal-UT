@@ -3,15 +3,15 @@
 
   var COURSES = [
     { key: "aps", code: "STSI4208", name: "Analisis dan Perancangan Sistem", total: 6, kind: "Uraian · 2 variasi", fixed: 0, review: 2 },
-    { key: "pwb", code: "STSI4209", name: "Pemrograman Berbasis Web", total: 90, fixed: 0, review: 5 },
-    { key: "po", code: "EMBS4207", name: "Perilaku Organisasi", total: 135, fixed: 0, review: 1 },
+    { key: "pwb", code: "STSI4209", name: "Pemrograman Berbasis Web", total: 52, fixed: 0, review: 3 },
+    { key: "po", code: "EMBS4207", name: "Perilaku Organisasi", total: 88, fixed: 0, review: 1 },
     { key: "pb", code: "", name: "Proses Bisnis", total: 135, fixed: 15, review: 0 },
     { key: "sim", code: "", name: "Sistem Informasi Manajemen", total: 135, fixed: 1, review: 0 },
     { key: "kwu", code: "", name: "Kewirausahaan di Era Digital", total: 135, fixed: 2, review: 8 },
-    { key: "avd", code: "", name: "Analisis dan Visualisasi Data", total: 90, kind: "90 soal pilihan ganda · kunci dibuat dari analisis", fixed: 0, review: 3 }
+    { key: "avd", code: "", name: "Analisis dan Visualisasi Data", total: 89, kind: "89 soal pilihan ganda · kunci dibuat dari analisis", fixed: 0, review: 3 }
   ];
 
-  var VERSION = "20261205-3"; // naikkan setiap update agar browser tidak memakai data lama
+  var VERSION = "20261205-4"; // naikkan setiap update agar browser tidak memakai data lama
   var app = document.getElementById("app");
   var state = { mode: load("mode") || "belajar", filter: "all", query: "", picks: {} };
 
@@ -53,14 +53,46 @@
     html += "</ul>";
     html += '<div class="legend">' +
       '<div><span class="tag fixed">Dikoreksi</span> kunci di PDF salah dan sudah diganti; kunci lama tetap ditandai garis putus-putus.</div>' +
-      '<div><span class="tag review">Perlu tinjau</span> soal ambigu atau tanpa kunci pasti; ada catatan alasannya.</div>' +
+      '<div><span class="tag review">Perlu tinjau</span> soal ambigu atau tanpa kunci pasti; ada catatan dan prompt untuk ditanyakan ke Gemini.</div>' +
       "</div>";
     app.innerHTML = html;
   }
 
+  // ---------- prompt Gemini untuk soal yang ragu
+  function mcPrompt(it) {
+    var p = "Saya mahasiswa Universitas Terbuka, mata kuliah " + (state.bankName || "") + ". Tolong jawab soal pilihan ganda berikut.\n\n";
+    p += it.q + "\n";
+    if (it.code) p += "\n" + it.code + "\n";
+    if (it.q2) p += "\n" + it.q2 + "\n";
+    p += "\n";
+    ["A", "B", "C", "D"].forEach(function (k) { if (k in it.o) p += k + ". " + it.o[k] + "\n"; });
+    p += "\nInstruksi:\n1. Pilih SATU jawaban yang paling tepat (A/B/C/D).\n2. Jelaskan alasannya singkat (maksimal 5 kalimat) dalam bahasa Indonesia dan sebutkan teori/konsep yang dipakai.\n3. Jelaskan singkat kenapa pilihan lain kurang tepat.\n4. Jika soalnya ambigu, sebutkan jawaban yang paling mungkin dimaksud modul UT.\n\nFormat jawaban:\nJawaban: [huruf]\nAlasan: [penjelasan]";
+    return p;
+  }
+  function essayPrompt(it) {
+    return "Saya mahasiswa Universitas Terbuka, mata kuliah " + (state.bankName || "") + ". Tolong jawab soal uraian berikut.\n\n" + it.soal +
+      "\n\nInstruksi:\n1. Tentukan SATU jawaban yang paling tepat sesuai teori di buku Dennis, Wixom & Roth (Systems Analysis and Design) yang dipakai UT.\n2. Berikan 3 alasan singkat yang mengutip kata kunci dari soal.\n3. Jelaskan singkat kenapa pilihan lain kurang tepat.\n4. Tulis dengan bahasa mahasiswa yang natural, maksimal 2 paragraf.";
+  }
+  function gemBox(prompt) {
+    return '<div class="gem"><div class="gem-h"><b>Ragu? Tanya Gemini</b><span>Salin prompt, lalu tempel di Gemini.</span></div>' +
+      '<textarea readonly rows="5" aria-label="Prompt untuk Gemini">' + esc(prompt) + "</textarea>" +
+      '<div class="gem-a"><button type="button" class="btn" data-copy>Salin prompt</button>' +
+      '<a class="btn ghost" href="https://gemini.google.com/app" target="_blank" rel="noopener">Buka Gemini ↗</a></div></div>';
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-copy]");
+    if (!b) return;
+    var ta = b.closest(".gem").querySelector("textarea");
+    function done() { b.textContent = "Tersalin ✓"; setTimeout(function () { b.textContent = "Salin prompt"; }, 1800); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(ta.value).then(done, function () { ta.select(); document.execCommand("copy"); done(); });
+    } else { ta.select(); document.execCommand("copy"); done(); }
+  });
+
   // ---------- multiple choice course
   function renderCourse(bank) {
     document.title = bank.name + " · Bank Soal UT";
+    state.bankName = bank.name + (bank.code ? " (" + bank.code + ")" : "");
     state.picks = {};
     var c = COURSES.filter(function (x) { return x.key === bank.key; })[0] || {};
     var html = '<a class="back" href="#/">← Semua mata kuliah</a>' +
@@ -164,11 +196,14 @@
     h += "</ul>";
     if (reveal) {
       var meta = [];
-      if (it.a) meta.push("Jawaban: <b>" + it.a + "</b>");
+      var ragu = it.s === "review";
+      if (it.a) meta.push((ragu ? "Saran jawaban (belum pasti): <b>" : "Jawaban: <b>") + it.a + "</b>");
       else meta.push("Belum ada kunci pasti");
       if (it.s === "fixed" && it.pdf) meta.push("kunci PDF: " + it.pdf);
+      if (it.orig && it.orig !== it.n) meta.push("no. " + it.orig + " di PDF");
       h += '<div class="meta">' + meta.join(" · ") + "</div>";
       if (it.note) h += '<div class="note">' + esc(it.note) + "</div>";
+      if (ragu) h += gemBox(mcPrompt(it));
     }
     h += "</div></div></article>";
     return h;
@@ -179,6 +214,7 @@
 
   function renderEssay(bank) {
     document.title = bank.name + " · Bank Soal UT";
+    state.bankName = bank.name + (bank.code ? " (" + bank.code + ")" : "");
     var c = COURSES.filter(function (x) { return x.key === bank.key; })[0] || {};
     var v = state.variant && (state.variant === "G" || bank.variants.some(function (x) { return x.id === state.variant; })) ? state.variant : bank.variants[0].id;
     var h = DEFS + '<a class="back" href="#/">← Semua mata kuliah</a><h1>' + esc(bank.name) + "</h1>" +
@@ -197,7 +233,7 @@
           (it.check ? ' <span class="tag review">Perlu tinjau</span>' : "") + "</div></div>" +
           '<details class="es"><summary>Lihat soal</summary><div class="soal">' + esc(it.soal) + "</div></details>" +
           '<div class="lbl">Jawaban</div><div class="jawab">' + it.jawab + "</div>" +
-          (it.check ? '<details class="es"><summary>Kenapa perlu tinjau?</summary><div class="check">' + it.check + "</div></details>" : "") +
+          (it.check ? '<details class="es"><summary>Kenapa perlu tinjau?</summary><div class="check">' + it.check + "</div></details>" + gemBox(essayPrompt(it)) : "") +
           "</section>";
       });
     });
