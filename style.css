@@ -1,56 +1,62 @@
 :root {
-  --bg: #ffffff;
-  --fg: #16181d;
-  --muted: #6b7280;
-  --line: #e7e8ec;
-  --soft: #f5f6f8;
-  --accent: #16181d;
-  --ok: #157a4a;
-  --ok-bg: #e8f5ee;
-  --bad: #b42318;
-  --bad-bg: #fdecea;
-  --warn: #9a5b00;
-  --warn-bg: #fff4e0;
-  --fix: #1d4ed8;
-  --fix-bg: #eaf0ff;
+  --bg: #f3f5f8;
+  --card: #ffffff;
+  --fg: #1f2933;
+  --muted: #66717f;
+  --line: #e1e6ec;
+  --soft: #eef1f5;
+  --accent: #1f2933;
+  --ok: #1f6e54;
+  --ok-line: #2e8a6b;
+  --ok-bg: #e3f1ec;
+  --bad: #b4443a;
+  --bad-bg: #fbecea;
+  --warn: #8a5a12;
+  --warn-bg: #fbefd9;
+  --fix: #2f5da8;
+  --fix-bg: #e6eefa;
   --radius: 12px;
   --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 :root { color-scheme: light; }
 :root[data-theme="dark"] {
-    --bg: #111214;
-    --fg: #ececef;
-    --muted: #9aa0aa;
-    --line: #26282d;
-    --soft: #1a1c20;
-    --accent: #ececef;
-    --ok: #5fd39a;
-    --ok-bg: #12291f;
-    --bad: #ff8a80;
-    --bad-bg: #2e1614;
-    --warn: #f3b65b;
-    --warn-bg: #2b2112;
-    --fix: #8fb0ff;
-    --fix-bg: #172036;
+    --bg: #161a20;
+    --card: #1d222a;
+    --fg: #d4dae2;
+    --muted: #8b95a3;
+    --line: #2a313b;
+    --soft: #252b34;
+    --accent: #d4dae2;
+    --ok: #9cd6c1;
+    --ok-line: #4f9c83;
+    --ok-bg: #1e3330;
+    --bad: #f0a39a;
+    --bad-bg: #3a2224;
+    --warn: #e8c27f;
+    --warn-bg: #3a3020;
+    --fix: #9db8ec;
+    --fix-bg: #1f2a3d;
     color-scheme: dark;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #111214;
-    --fg: #ececef;
-    --muted: #9aa0aa;
-    --line: #26282d;
-    --soft: #1a1c20;
-    --accent: #ececef;
-    --ok: #5fd39a;
-    --ok-bg: #12291f;
-    --bad: #ff8a80;
-    --bad-bg: #2e1614;
-    --warn: #f3b65b;
-    --warn-bg: #2b2112;
-    --fix: #8fb0ff;
-    --fix-bg: #172036;
+    --bg: #161a20;
+    --card: #1d222a;
+    --fg: #d4dae2;
+    --muted: #8b95a3;
+    --line: #2a313b;
+    --soft: #252b34;
+    --accent: #d4dae2;
+    --ok: #9cd6c1;
+    --ok-line: #4f9c83;
+    --ok-bg: #1e3330;
+    --bad: #f0a39a;
+    --bad-bg: #3a2224;
+    --warn: #e8c27f;
+    --warn-bg: #3a3020;
+    --fix: #9db8ec;
+    --fix-bg: #1f2a3d;
     color-scheme: dark;
   }
 }
@@ -155,7 +161,7 @@ figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
 button.opt { cursor: pointer; }
 button.opt:hover:not([disabled]) { background: var(--soft); }
 button.opt[disabled] { cursor: default; }
-.opt.right { border-color: var(--ok); background: var(--ok-bg); }
+.opt.right { border-color: var(--ok-line); background: var(--ok-bg); color: var(--ok); }
 .opt.right .k { color: var(--ok); }
 .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
 .opt.wrong .k { color: var(--bad); }
@@ -220,3 +226,31 @@ details.es[open] > summary { color: var(--fg); }
 .gem-a { display: flex; gap: 8px; flex-wrap: wrap; }
 .btn { font: inherit; font-size: 14px; border: 0; border-radius: 8px; padding: 7px 12px; cursor: pointer; background: var(--fg); color: var(--bg); text-decoration: none; }
 .btn.ghost { background: var(--soft); color: var(--fg); }
+
+/* ===== tema Abu-biru tenang: kartu di atas latar abu ===== */
+.q, .es-card {
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  padding: 18px 18px 16px; margin: 0 0 12px;
+}
+#qs { padding-top: 6px; }
+.list { border-top: 0; background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 16px; }
+.list li:last-child a { border-bottom: 0; }
+.search { background: var(--card); border: 1px solid var(--line); }
+.search:focus { border-color: var(--fix); background: var(--card); }
+.seg, select { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.seg button[aria-pressed="true"] { background: var(--soft); box-shadow: none; }
+.theme { background: var(--card); box-shadow: inset 0 0 0 1px var(--line); }
+.bar { border-bottom: 0; }
+.opt { background: var(--card); }
+.note, .gem textarea { background: var(--soft); }
+.gem { background: var(--card); }
+.case { background: var(--soft); }
+.foot { border-top: 0; }
+@media (min-width: 900px) {
+  .wrap { max-width: 820px; }
+  .q, .es-card { padding: 24px 26px 20px; }
+  body { font-size: 16.5px; }
+}
+@media (max-width: 520px) {
+  .q, .es-card { padding: 16px 14px 14px; border-radius: 12px; }
+}

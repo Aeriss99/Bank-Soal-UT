@@ -11,7 +11,7 @@
     { key: "avd", code: "", name: "Analisis dan Visualisasi Data", total: 89, kind: "89 soal pilihan ganda · kunci dibuat dari analisis", fixed: 0, review: 2 }
   ];
 
-  var VERSION = "20261205-6"; // naikkan setiap update agar browser tidak memakai data lama
+  var VERSION = "20261205-7"; // naikkan setiap update agar browser tidak memakai data lama
   var app = document.getElementById("app");
   var state = { mode: load("mode") || "belajar", filter: "all", query: "", picks: {} };
 
@@ -258,7 +258,7 @@
     else document.documentElement.setAttribute("data-theme", theme);
     var dark = theme === "dark" || (theme === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
     var meta = document.querySelectorAll('meta[name="theme-color"]');
-    meta.forEach(function (m) { m.setAttribute("content", dark ? "#111214" : "#ffffff"); m.removeAttribute("media"); });
+    meta.forEach(function (m) { m.setAttribute("content", dark ? "#161a20" : "#f3f5f8"); m.removeAttribute("media"); });
     if (themeBtn) {
       themeBtn.innerHTML = ICON[theme] + "<span>" + LABEL[theme] + "</span>";
       themeBtn.title = "Tema: " + LABEL[theme] + " (ketuk untuk ganti)";
