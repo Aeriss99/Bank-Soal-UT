@@ -11,6 +11,7 @@
     { key: "avd", code: "", name: "Analisis dan Visualisasi Data", total: 90, kind: "90 soal pilihan ganda · kunci dibuat dari analisis", fixed: 0, review: 3 }
   ];
 
+  var VERSION = "20261205-3"; // naikkan setiap update agar browser tidak memakai data lama
   var app = document.getElementById("app");
   var state = { mode: load("mode") || "belajar", filter: "all", query: "", picks: {} };
 
@@ -26,7 +27,7 @@
     window.BANK = window.BANK || {};
     if (BANK[key]) return cb(BANK[key]);
     var s = document.createElement("script");
-    s.src = "data/" + key + ".js";
+    s.src = "data/" + key + ".js?v=" + VERSION;
     s.onload = function () { cb(BANK[key]); };
     s.onerror = function () { app.innerHTML = '<p class="empty">Data gagal dimuat. Coba muat ulang halaman.</p>'; };
     document.body.appendChild(s);

@@ -176,9 +176,9 @@ details.es > summary::after { content: "+"; margin-left: auto; color: var(--mute
 details.es[open] > summary::after { content: "–"; }
 .es .soal { white-space: pre-wrap; background: var(--soft); border-radius: 10px; padding: 12px 14px; font-size: 15px; }
 .es .jawab { padding-bottom: 18px; }
-.es table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0; display: block; overflow-x: auto; }
-.es th, .es td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: top; text-align: left; }
-.es th { background: var(--soft); font-weight: 600; }
+.es table, .jawab table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0; display: block; overflow-x: auto; }
+.es th, .es td, .jawab th, .jawab td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: top; text-align: left; }
+.es th, .jawab th { background: var(--soft); font-weight: 600; }
 .es ol, .es ul { padding-left: 22px; }
 .es li { margin: 4px 0; }
 .check { background: var(--warn-bg); color: var(--fg); border-radius: 10px; padding: 12px 14px; font-size: 14px; margin: 12px 0; }
@@ -208,3 +208,6 @@ details.es[open] > summary { color: var(--fg); }
 .dg text { fill: currentColor; stroke: none; }
 .jawab table td:first-child { white-space: nowrap; width: 1%; }
 .jawab h4 { margin-top: 18px; }
+.case { background: var(--soft); border-radius: 10px; padding: 10px 14px; margin: 10px 0; font-size: 14px; }
+.case ul { margin: 6px 0 0; padding-left: 18px; }
+.case li { margin: 3px 0; }
