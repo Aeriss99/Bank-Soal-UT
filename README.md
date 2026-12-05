@@ -1,1 +1,42 @@
-# Bank-Soal-UT
+# Bank Soal UT
+
+Website statis (HTML, CSS, JavaScript murni) berisi soal dan kunci jawaban yang sudah dicek ulang untuk enam mata kuliah:
+
+- STSI4208 Analisis dan Perancangan Sistem (uraian, Variasi A dan B)
+- STSI4209 Pemrograman Berbasis Web (90 soal)
+- EMBS4207 Perilaku Organisasi (135 soal)
+- Proses Bisnis (135 soal)
+- Sistem Informasi Manajemen (135 soal)
+- Kewirausahaan di Era Digital (135 soal)
+
+Tidak perlu build, tidak perlu install apa pun.
+
+## Fitur
+
+- **Belajar**: kunci jawaban langsung terlihat.
+- **Latihan**: klik pilihan untuk mengecek jawaban, dengan hitungan skor.
+- Pencarian teks atau nomor soal (contoh: `12`).
+- Filter **Dikoreksi** (kunci PDF salah dan sudah diganti) dan **Perlu tinjau** (soal ambigu).
+- Mode gelap otomatis mengikuti pengaturan HP/laptop.
+
+## Deploy ke GitHub Pages
+
+1. Buat repository baru di GitHub (misalnya `bank-soal-ut`), boleh public.
+2. Upload **isi** folder ini (bukan foldernya) ke root repository: `index.html`, `style.css`, `app.js`, `.nojekyll`, folder `data/`, dan folder `img/`.
+3. Buka **Settings → Pages**.
+4. Di bagian **Build and deployment**, pilih **Source: Deploy from a branch**, lalu **Branch: main** dan folder **/ (root)**, klik **Save**.
+5. Tunggu 1–2 menit. Situs bisa dibuka di `https://<username>.github.io/<nama-repo>/`.
+
+## Struktur
+
+```
+index.html      halaman utama
+style.css       tampilan
+app.js          logika (routing, pencarian, mode latihan)
+data/*.js       data soal per mata kuliah
+img/            gambar DFD, bagan alir, dan gambar soal
+```
+
+Untuk mengubah kunci jawaban, edit field `"a"` pada soal di `data/<kode>.js`.
+
+Kunci jawaban bukan kunci resmi UT. Cocokkan dengan modul.
