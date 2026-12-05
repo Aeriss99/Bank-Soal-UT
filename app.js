@@ -11,9 +11,9 @@
     { key: "avd", code: "", name: "Analisis dan Visualisasi Data", total: 89, kind: "89 soal pilihan ganda · kunci dibuat dari analisis", fixed: 0, review: 2 }
   ];
 
-  var VERSION = "20261205-7"; // naikkan setiap update agar browser tidak memakai data lama
+  var VERSION = "20261206-1"; // naikkan setiap update agar browser tidak memakai data lama
   var app = document.getElementById("app");
-  var state = { mode: load("mode") || "belajar", filter: "all", query: "", picks: {} };
+  var state = { mode: "belajar", filter: "all", query: "", picks: {} };
 
   function load(k) { try { return localStorage.getItem("bs:" + k); } catch (e) { return null; } }
   function save(k, v) { try { localStorage.setItem("bs:" + k, v); } catch (e) {} }
@@ -101,8 +101,8 @@
       '<div class="bar">' +
       '<input class="search" type="search" placeholder="Cari soal atau nomor…" aria-label="Cari soal" value="' + esc(state.query) + '">' +
       '<div class="seg" role="group" aria-label="Mode">' +
-      '<button data-mode="belajar" aria-pressed="' + (state.mode === "belajar") + '">Belajar</button>' +
-      '<button data-mode="latihan" aria-pressed="' + (state.mode === "latihan") + '">Latihan</button>' +
+      '<button data-mode="belajar" aria-pressed="true">Belajar</button>' +
+      '<button data-mode="latihan" aria-pressed="false">Latihan ▸</button>' +
       "</div>" +
       '<select aria-label="Filter"><option value="all">Semua</option><option value="fixed">Dikoreksi</option><option value="review">Perlu tinjau</option></select>' +
       '<div class="stat"><span id="count"></span><span id="score"></span></div>' +
@@ -117,11 +117,7 @@
     sel.addEventListener("change", function () { state.filter = sel.value; drawList(bank); });
     app.querySelectorAll(".seg button").forEach(function (b) {
       b.addEventListener("click", function () {
-        state.mode = b.getAttribute("data-mode");
-        save("mode", state.mode);
-        state.picks = {};
-        app.querySelectorAll(".seg button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-        drawList(bank);
+        if (b.getAttribute("data-mode") === "latihan") location.hash = "#/" + bank.key + "/latihan";
       });
     });
     app.querySelector("#qs").addEventListener("click", function (e) {
@@ -277,14 +273,20 @@
 
   // ---------- router
   function route() {
-    var key = (location.hash.replace(/^#\/?/, "") || "").split("/")[0];
+    var parts = (location.hash.replace(/^#\/?/, "") || "").split("/");
+    var key = parts[0], sub = parts[1];
+    app.onclick = null;
     window.scrollTo(0, 0);
     if (!key) return renderHome();
     var c = COURSES.filter(function (x) { return x.key === key; })[0];
     if (!c) return renderHome();
     if (key !== state.lastKey) { state.query = ""; state.filter = "all"; state.lastKey = key; }
     app.innerHTML = '<p class="empty">Memuat…</p>';
-    loadBank(key, function (bank) { bank.essay ? renderEssay(bank) : renderCourse(bank); });
+    loadBank(key, function (bank) {
+      if (bank.essay) return renderEssay(bank);
+      if (sub === "latihan" && window.renderLatihan) return window.renderLatihan(app, bank);
+      renderCourse(bank);
+    });
   }
   window.addEventListener("hashchange", route);
   route();
