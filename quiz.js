@@ -86,7 +86,7 @@
     var sudah = dipilih !== undefined;
     s.opts.forEach(function (t, i) {
       var cls = "opt";
-      if ((sudah || lihat()) && i === s.ans) cls += " right";
+      if (sudah && i === s.ans) cls += " right";
       else if (sudah && i === dipilih) cls += " wrong";
       h += '<li><button type="button" class="' + cls + '" data-pilih="' + i + '"' + (sudah ? " disabled" : "") + ">" +
         '<span class="k">' + HURUF[i] + '</span><span class="v">' + esc(t) + "</span></button></li>";

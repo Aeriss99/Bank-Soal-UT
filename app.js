@@ -11,7 +11,7 @@
     { key: "avd", code: "", name: "Analisis dan Visualisasi Data", total: 89, kind: "89 soal pilihan ganda · kunci dibuat dari analisis", fixed: 0, review: 2 }
   ];
 
-  var VERSION = "20261206-3"; // naikkan setiap update agar browser tidak memakai data lama
+  var VERSION = "20261206-4"; // naikkan setiap update agar browser tidak memakai data lama
   var app = document.getElementById("app");
   var state = { mode: "belajar", filter: "all", query: "", picks: {} };
 
