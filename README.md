@@ -17,7 +17,7 @@ Tidak perlu build, tidak perlu install apa pun.
 - **Latihan**: klik pilihan untuk mengecek jawaban, dengan hitungan skor.
 - Pencarian teks atau nomor soal (contoh: `12`).
 - Filter **Dikoreksi** (kunci PDF salah dan sudah diganti) dan **Perlu tinjau** (soal ambigu).
-- Mode gelap otomatis mengikuti pengaturan HP/laptop.
+- Tombol tema di pojok kanan atas: **Otomatis** (ikut HP/laptop), **Terang**, atau **Gelap**. Pilihan tersimpan di browser.
 
 ## Deploy ke GitHub Pages
 

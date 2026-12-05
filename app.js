@@ -191,6 +191,38 @@
     app.innerHTML = h;
   }
 
+  // ---------- theme (auto -> terang -> gelap)
+  var ICON = {
+    auto: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>',
+    light: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+    dark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+  };
+  var LABEL = { auto: "Otomatis", light: "Terang", dark: "Gelap" };
+  var themeBtn = document.getElementById("theme");
+  var theme = load("theme");
+  if (theme !== "light" && theme !== "dark") theme = "auto";
+  function applyTheme() {
+    if (theme === "auto") document.documentElement.removeAttribute("data-theme");
+    else document.documentElement.setAttribute("data-theme", theme);
+    var dark = theme === "dark" || (theme === "auto" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+    var meta = document.querySelectorAll('meta[name="theme-color"]');
+    meta.forEach(function (m) { m.setAttribute("content", dark ? "#111214" : "#ffffff"); m.removeAttribute("media"); });
+    if (themeBtn) {
+      themeBtn.innerHTML = ICON[theme] + "<span>" + LABEL[theme] + "</span>";
+      themeBtn.title = "Tema: " + LABEL[theme] + " (ketuk untuk ganti)";
+    }
+  }
+  if (themeBtn) themeBtn.addEventListener("click", function () {
+    theme = theme === "auto" ? "light" : theme === "light" ? "dark" : "auto";
+    save("theme", theme);
+    applyTheme();
+  });
+  if (window.matchMedia) {
+    var mq = matchMedia("(prefers-color-scheme: dark)");
+    (mq.addEventListener ? mq.addEventListener.bind(mq, "change") : mq.addListener.bind(mq))(function () { if (theme === "auto") applyTheme(); });
+  }
+  applyTheme();
+
   // ---------- router
   function route() {
     var key = (location.hash.replace(/^#\/?/, "") || "").split("/")[0];
