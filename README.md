@@ -1,6 +1,6 @@
 # Bank Soal UT
 
-Website statis (HTML, CSS, JavaScript murni) berisi soal dan kunci jawaban yang sudah dicek ulang untuk enam mata kuliah:
+Website statis (HTML, CSS, JavaScript murni) berisi soal dan kunci jawaban yang sudah dicek ulang untuk tujuh mata kuliah:
 
 - STSI4208 Analisis dan Perancangan Sistem (uraian, Variasi A dan B)
 - STSI4209 Pemrograman Berbasis Web (90 soal)
@@ -8,6 +8,7 @@ Website statis (HTML, CSS, JavaScript murni) berisi soal dan kunci jawaban yang 
 - Proses Bisnis (135 soal)
 - Sistem Informasi Manajemen (135 soal)
 - Kewirausahaan di Era Digital (135 soal)
+- Analisis dan Visualisasi Data (90 soal; PDF tanpa kunci, jawaban dibuat dari analisis dan perhitungan)
 
 Tidak perlu build, tidak perlu install apa pun.
 

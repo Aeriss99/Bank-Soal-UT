@@ -7,7 +7,8 @@
     { key: "po", code: "EMBS4207", name: "Perilaku Organisasi", total: 135, fixed: 0, review: 1 },
     { key: "pb", code: "", name: "Proses Bisnis", total: 135, fixed: 15, review: 0 },
     { key: "sim", code: "", name: "Sistem Informasi Manajemen", total: 135, fixed: 1, review: 0 },
-    { key: "kwu", code: "", name: "Kewirausahaan di Era Digital", total: 135, fixed: 2, review: 8 }
+    { key: "kwu", code: "", name: "Kewirausahaan di Era Digital", total: 135, fixed: 2, review: 8 },
+    { key: "avd", code: "", name: "Analisis dan Visualisasi Data", total: 90, kind: "90 soal pilihan ganda · kunci dibuat dari analisis", fixed: 0, review: 3 }
   ];
 
   var app = document.getElementById("app");
