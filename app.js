@@ -2,16 +2,16 @@
   "use strict";
 
   var COURSES = [
-    { key: "aps", code: "STSI4208", name: "Analisis dan Perancangan Sistem", total: 6, kind: "Uraian · 2 variasi", fixed: 0, review: 2 },
-    { key: "pwb", code: "STSI4209", name: "Pemrograman Berbasis Web", total: 52, fixed: 0, review: 3 },
-    { key: "po", code: "EMBS4207", name: "Perilaku Organisasi", total: 88, fixed: 0, review: 1 },
+    { key: "aps", code: "STSI4208", name: "Analisis dan Perancangan Sistem", total: 6, kind: "Uraian · 2 variasi", fixed: 0, review: 0 },
+    { key: "pwb", code: "STSI4209", name: "Pemrograman Berbasis Web", total: 52, fixed: 0, review: 1 },
+    { key: "po", code: "EMBS4207", name: "Perilaku Organisasi", total: 88, fixed: 0, review: 0 },
     { key: "pb", code: "", name: "Proses Bisnis", total: 135, fixed: 15, review: 0 },
     { key: "sim", code: "", name: "Sistem Informasi Manajemen", total: 135, fixed: 1, review: 0 },
-    { key: "kwu", code: "", name: "Kewirausahaan di Era Digital", total: 135, fixed: 2, review: 8 },
-    { key: "avd", code: "", name: "Analisis dan Visualisasi Data", total: 89, kind: "89 soal pilihan ganda · kunci dibuat dari analisis", fixed: 0, review: 3 }
+    { key: "kwu", code: "", name: "Kewirausahaan di Era Digital", total: 135, fixed: 3, review: 0 },
+    { key: "avd", code: "", name: "Analisis dan Visualisasi Data", total: 89, kind: "89 soal pilihan ganda · kunci dibuat dari analisis", fixed: 0, review: 2 }
   ];
 
-  var VERSION = "20261205-5"; // naikkan setiap update agar browser tidak memakai data lama
+  var VERSION = "20261205-6"; // naikkan setiap update agar browser tidak memakai data lama
   var app = document.getElementById("app");
   var state = { mode: load("mode") || "belajar", filter: "all", query: "", picks: {} };
 
