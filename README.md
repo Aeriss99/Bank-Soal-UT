@@ -15,7 +15,7 @@ Tidak perlu build, tidak perlu install apa pun.
 ## Fitur
 
 - **Belajar**: kunci jawaban langsung terlihat.
-- **Latihan**: gaya cek pemahaman BisaNgoding. Satu soal per layar dengan progress bar, soal dan pilihan diacak, jawaban langsung dicek beserta kunci dan penjelasannya, skor akhir (lulus 80%), progres bisa dilanjutkan, dan ada tombol ulangi soal yang salah.
+- **Latihan**: gaya cek pemahaman BisaNgoding. Satu soal per layar dengan progress bar, urut sesuai nomor (tidak diacak), pilih per 20 nomor atau semua, jawaban benar langsung tampil di bawah tiap soal (bisa disembunyikan untuk tes diri), skor akhir (lulus 80%), progres bisa dilanjutkan, dan ada tombol ulangi soal yang salah.
 - Pencarian teks atau nomor soal (contoh: `12`).
 - Filter **Dikoreksi** (kunci PDF salah dan sudah diganti) dan **Perlu tinjau** (soal ambigu, dilengkapi prompt siap salin untuk Gemini).
 - Soal ganda (sama persis) sudah dihapus; nomor di PDF tetap ditampilkan.

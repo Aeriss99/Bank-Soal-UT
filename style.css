@@ -265,7 +265,8 @@ details.es[open] > summary { color: var(--fg); }
 .qz-bar { flex: 1; height: 10px; border-radius: 999px; background: var(--soft); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
 .qz-bar span { display: block; height: 100%; background: var(--ok-line); border-radius: 999px; transition: width .25s ease; }
 .qz-pos { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; min-width: 3.2em; text-align: right; }
-.qz-benar { margin: 0 0 8px; }
+.qz-benar { margin: 0; }
+.qz-sub { justify-content: space-between; align-items: center; margin: 0 0 8px; }
 .qz-soal .qt { font-size: 17px; }
 .opt.sel { border-color: var(--fix); background: var(--fix-bg); }
 button.opt[disabled] { opacity: 1; color: inherit; }
@@ -274,6 +275,8 @@ button.opt[disabled] { opacity: 1; color: inherit; }
 .qz-umpan.ok { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
 .qz-umpan.no { background: var(--bad-bg); color: var(--bad); border: 1px solid color-mix(in srgb, var(--bad) 40%, transparent); }
 .qz-umpan > div { margin-top: 4px; }
+.qz-umpan.kunci { background: var(--ok-bg); color: var(--fg); border: 1px solid var(--ok-line); }
+.qz-umpan.kunci > b { color: var(--ok); }
 .qz-pjl { color: var(--fg); background: var(--card); border-radius: 8px; padding: 8px 10px; margin-top: 8px !important; font-size: 14px; }
 .qz-foot { position: sticky; bottom: 0; padding: 12px 0 16px; background: linear-gradient(to top, var(--bg) 70%, transparent); }
 .qz-next { width: 100%; padding: 13px 16px; font-size: 16px; display: flex; justify-content: center; align-items: center; gap: 8px; }
@@ -289,3 +292,7 @@ button.opt[disabled] { opacity: 1; color: inherit; }
 .qz-jwb { border-radius: 8px; padding: 8px 10px; margin-top: 8px; font-size: 14px; }
 .qz-jwb.salah { background: var(--bad-bg); color: var(--bad); }
 .qz-jwb.benar { background: var(--ok-bg); color: var(--ok); }
+.qz-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.qz-chips button { font: inherit; font-size: 14px; color: var(--muted); background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.qz-chips button[aria-pressed="true"] { color: var(--fix); background: var(--fix-bg); border-color: var(--fix); }
+.qz-no { font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }

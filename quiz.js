@@ -1,5 +1,5 @@
 /* Mode Latihan bergaya cek pemahaman BisaNgoding:
-   satu soal per layar, progress bar, jawaban langsung dicek + penjelasan, skor + pembahasan,
+   satu soal per layar sesuai nomor, progress bar, jawaban langsung dicek + penjelasan, skor + pembahasan,
    progres tersimpan sehingga bisa dilanjutkan, dan ulangi soal yang salah. */
 (function () {
   "use strict";
@@ -14,15 +14,6 @@
   function esc(s) {
     return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
-  function acak(arr) {
-    var a = arr.slice();
-    for (var i = a.length - 1; i > 0; i--) {
-      var j = Math.floor(Math.random() * (i + 1));
-      var t = a[i]; a[i] = a[j]; a[j] = t;
-    }
-    return a;
-  }
-
   var app, bank, st, keyHandler;
 
   function bisaDipakai() { return bank.items.filter(function (it) { return it.a && it.o[it.a]; }); }
@@ -30,27 +21,36 @@
 
   // Satu soal kuis: pilihan diacak, huruf A-D disusun ulang, simpan index jawaban benar.
   function siapkan(it) {
-    var keys = acak(Object.keys(it.o));
+    var keys = HURUF.filter(function (k) { return k in it.o; });
     return { n: it.n, opts: keys.map(function (k) { return it.o[k]; }), ans: keys.indexOf(it.a) };
   }
   function itemOf(n) { return bank.items.filter(function (x) { return x.n === n; })[0]; }
 
+  function bagian(pool) {
+    var b = [];
+    for (var i = 0; i < pool.length; i += 20) b.push({ id: String(i), a: pool[i].n, z: pool[Math.min(i + 19, pool.length - 1)].n, from: i });
+    return b;
+  }
   function mulai(sumber) {
-    var pool = sumber === "salah"
-      ? bisaDipakai().filter(function (it) { return salahList().indexOf(it.n) !== -1; })
-      : bisaDipakai();
-    var jml = sumber === "salah" ? pool.length : st.jumlah === "semua" ? pool.length : Math.min(st.jumlah, pool.length);
-    st.run = { soal: acak(pool).slice(0, jml).map(siapkan), idx: 0, jawab: {}, selesai: false };
+    var pool = bisaDipakai().slice().sort(function (x, y) { return x.n - y.n; });
+    var pilihan;
+    if (sumber === "salah") pilihan = pool.filter(function (it) { return salahList().indexOf(it.n) !== -1; });
+    else if (st.jumlah === "semua") pilihan = pool;
+    else {
+      var bg = bagian(pool).filter(function (x) { return x.id === String(st.jumlah); })[0] || bagian(pool)[0];
+      pilihan = pool.slice(bg.from, bg.from + 20);
+    }
+    st.run = { soal: pilihan.map(siapkan), idx: 0, jawab: {}, selesai: false };
     simpanCadangan();
     gambarSoal();
   }
-  function simpanCadangan() { if (st.run && !st.run.selesai) save("cadangan:" + bank.key, st.run); }
+  function simpanCadangan() { if (st.run && !st.run.selesai) save("lanjut:" + bank.key, st.run); }
 
   // ---------- layar awal
   function gambarAwal() {
     var pool = bisaDipakai();
     var salah = salahList().filter(function (n) { var it = itemOf(n); return it && it.a; });
-    var cad = load("cadangan:" + bank.key);
+    var cad = load("lanjut:" + bank.key);
     var best = load("terbaik:" + bank.key);
     var h = '<a class="back" href="#/' + bank.key + '">← ' + esc(bank.name) + "</a>" +
       "<h1>Latihan</h1>" +
@@ -62,13 +62,14 @@
         '<button type="button" class="btn ghost" data-act="buang">Mulai baru</button></div></section>';
     }
     h += '<section class="qz-card">' +
-      '<ul class="qz-info"><li>Satu soal per layar, urutan soal dan pilihan diacak.</li>' +
-      "<li>Setelah memilih, jawaban langsung dicek: benar atau salah, kunci, dan penjelasannya.</li><li>Di akhir ada skor dan ringkasan soal yang salah.</li>" +
+      '<ul class="qz-info"><li>Satu soal per layar, urut sesuai nomor dan huruf A–D sama dengan daftar soal.</li>' +
+      "<li>Jawaban benar sudah tampil di bawah tiap soal. Mau tes diri? Tekan <b>Sembunyikan jawaban</b>, lalu pilih jawaban untuk dicek.</li><li>Di akhir ada skor dan ringkasan soal yang salah.</li>" +
       "<li>Syarat lulus <b>" + LULUS + "%</b>.</li></ul>" +
-      '<div class="lbl">Jumlah soal</div><div class="seg" role="group" aria-label="Jumlah soal">';
-    PILIHAN_JUMLAH.filter(function (x) { return x < pool.length; }).concat(["semua"]).forEach(function (x) {
-      h += '<button type="button" data-jml="' + x + '" aria-pressed="' + (String(st.jumlah) === String(x)) + '">' + (x === "semua" ? "Semua (" + pool.length + ")" : x) + "</button>";
+      '<div class="lbl">Pilih nomor soal</div><div class="qz-chips" role="group" aria-label="Pilih nomor soal">';
+    bagian(pool.slice().sort(function (x, y) { return x.n - y.n; })).forEach(function (x) {
+      h += '<button type="button" data-jml="' + x.id + '" aria-pressed="' + (String(st.jumlah) === x.id) + '">No. ' + x.a + "–" + x.z + "</button>";
     });
+    h += '<button type="button" data-jml="semua" aria-pressed="' + (st.jumlah === "semua") + '">Semua (' + pool.length + ")</button>";
     h += '</div><div class="qz-row" style="margin-top:16px"><button type="button" class="btn" data-act="mulai">Mulai latihan</button></div></section>';
     if (salah.length) {
       h += '<section class="qz-card"><b>Soal yang pernah salah: ' + salah.length + "</b>" +
@@ -79,20 +80,25 @@
   }
 
   // ---------- layar soal (jawaban langsung dicek)
+  function lihat() { return load("lihat") !== false; }
   function opsiHtml(s, dipilih) {
     var h = '<ul class="opts">';
     var sudah = dipilih !== undefined;
     s.opts.forEach(function (t, i) {
       var cls = "opt";
-      if (sudah && i === s.ans) cls += " right";
+      if ((sudah || lihat()) && i === s.ans) cls += " right";
       else if (sudah && i === dipilih) cls += " wrong";
       h += '<li><button type="button" class="' + cls + '" data-pilih="' + i + '"' + (sudah ? " disabled" : "") + ">" +
         '<span class="k">' + HURUF[i] + '</span><span class="v">' + esc(t) + "</span></button></li>";
     });
     return h + "</ul>";
   }
+  function kunciHtml(s, it) {
+    return '<div class="qz-umpan kunci" role="note"><b>Jawaban: ' + HURUF[s.ans] + ". " + esc(s.opts[s.ans]) + "</b>" +
+      (it.note ? '<div class="qz-pjl">' + esc(it.note) + "</div>" : "") + "</div>";
+  }
   function umpanHtml(s, it, dipilih) {
-    if (dipilih === undefined) return "";
+    if (dipilih === undefined) return lihat() ? kunciHtml(s, it) : "";
     var ok = dipilih === s.ans;
     return '<div class="qz-umpan ' + (ok ? "ok" : "no") + '" role="status">' +
       "<b>" + (ok ? "✓ Benar!" : "✕ Kurang tepat") + "</b>" +
@@ -106,14 +112,15 @@
     var h = '<div class="qz-top"><button type="button" class="qz-x" data-act="keluar" aria-label="Keluar dari latihan">✕</button>' +
       '<div class="qz-bar" role="progressbar" aria-valuemin="1" aria-valuemax="' + tot + '" aria-valuenow="' + (r.idx + 1) + '"><span style="width:' + ((r.idx + 1) / tot * 100) + '%"></span></div>' +
       '<span class="qz-pos">' + (r.idx + 1) + "/" + tot + "</span></div>" +
-      '<p class="meta qz-benar">Benar <span id="qz-b">' + benar + "</span> dari " + tot + "</p>" +
-      '<section class="qz-card qz-soal"><div class="qt">' + esc(it.q) + "</div>";
+      '<div class="qz-row qz-sub"><p class="meta qz-benar">Benar <span id="qz-b">' + benar + "</span> dari " + tot + "</p>" +
+      '<button type="button" class="linkbtn" data-act="lihat">' + (lihat() ? "Sembunyikan jawaban" : "Tampilkan jawaban") + "</button></div>" +
+      '<section class="qz-card qz-soal"><div class="qz-no">No. ' + it.n + "</div>" + '<div class="qt">' + esc(it.q) + "</div>";
     if (it.code) h += "<pre><code>" + esc(it.code) + "</code></pre>";
     if (it.img) h += '<figure><img src="' + esc(it.img) + '" alt="Gambar soal" loading="lazy"></figure>';
     if (it.q2) h += '<div class="qt">' + esc(it.q2) + "</div>";
     h += '<div id="qz-opsi">' + opsiHtml(s, dipilih) + "</div>" +
       '<div id="qz-umpan">' + umpanHtml(s, it, dipilih) + "</div></section>" +
-      '<div class="qz-foot"><button type="button" class="btn qz-next" data-act="next"' + (dipilih === undefined ? " disabled" : "") + ">" +
+      '<div class="qz-foot"><button type="button" class="btn qz-next" data-act="next"' + (dipilih === undefined && !lihat() ? " disabled" : "") + ">" +
       (akhir ? "Lihat hasil" : "Lanjut") + "<kbd>Enter</kbd></button></div>";
     app.innerHTML = h;
     window.scrollTo(0, 0);
@@ -134,34 +141,44 @@
 
   function lanjut() {
     var r = st.run;
-    if (r.jawab[r.idx] === undefined) return;
+    if (r.jawab[r.idx] === undefined && !lihat()) return;
     if (r.idx < r.soal.length - 1) { r.idx++; simpanCadangan(); gambarSoal(); }
     else selesai();
   }
 
   function selesai() {
-    var r = st.run; r.selesai = true; drop("cadangan:" + bank.key);
-    var salah = salahList(), benar = 0;
+    var r = st.run; r.selesai = true; drop("lanjut:" + bank.key);
+    var salah = salahList(), benar = 0, dijawab = 0;
     r.soal.forEach(function (s, i) {
+      if (r.jawab[i] === undefined) return;
+      dijawab++;
       var ok = r.jawab[i] === s.ans;
       if (ok) { benar++; salah = salah.filter(function (n) { return n !== s.n; }); }
       else if (salah.indexOf(s.n) === -1) salah.push(s.n);
     });
     save("salah:" + bank.key, salah);
-    var skor = Math.round(benar / r.soal.length * 100);
+    if (!dijawab) return gambarHasil(0, null, 0);
+    var skor = Math.round(benar / dijawab * 100);
     var best = load("terbaik:" + bank.key);
-    if (best == null || skor > best) save("terbaik:" + bank.key, skor);
-    gambarHasil(benar, skor);
+    if (dijawab === r.soal.length && (best == null || skor > best)) save("terbaik:" + bank.key, skor);
+    gambarHasil(benar, skor, dijawab);
   }
 
   // ---------- layar hasil
-  function gambarHasil(benar, skor) {
-    var r = st.run, lulus = skor >= LULUS, tot = r.soal.length;
+  function gambarHasil(benar, skor, tot) {
+    var r = st.run, lulus = skor >= LULUS;
+    if (skor === null) {
+      app.innerHTML = '<section class="qz-card qz-hasil"><div class="qz-ikon ok" aria-hidden="true">✓</div><h1>Selesai</h1>' +
+        '<p class="meta">' + r.soal.length + " soal sudah dibaca beserta jawabannya.</p>" +
+        '<div class="qz-row" style="justify-content:center;margin-top:16px"><button type="button" class="btn ghost" data-act="ulang">Ulangi</button>' +
+        '<a class="btn" href="#/' + bank.key + '">Selesai</a></div></section>';
+      return window.scrollTo(0, 0);
+    }
     var h = '<section class="qz-card qz-hasil">' +
       '<div class="qz-ikon ' + (lulus ? "ok" : "no") + '" aria-hidden="true">' + (lulus ? "✓" : "✕") + "</div>" +
       "<h1>" + (lulus ? "Lulus!" : "Belum lulus") + "</h1>" +
       '<p class="qz-skor">' + skor + "%</p>" +
-      '<p class="meta">Benar ' + benar + " dari " + tot + " · syarat lulus " + LULUS + "%</p>" +
+      '<p class="meta">Benar ' + benar + " dari " + tot + " soal yang kamu jawab · syarat lulus " + LULUS + "%</p>" +
       '<div class="qz-row" style="justify-content:center;margin-top:16px">' +
       '<button type="button" class="btn ghost" data-act="ulang">Ulangi</button>' +
       '<a class="btn" href="#/' + bank.key + '">Selesai</a></div>' +
@@ -170,16 +187,16 @@
     if (benar < tot) {
       h += '<h2>Ringkasan soal yang salah</h2>';
       r.soal.forEach(function (s, i) {
-        if (r.jawab[i] === s.ans) return;
+        if (r.jawab[i] === undefined || r.jawab[i] === s.ans) return;
         var it = itemOf(s.n);
-        h += '<section class="qz-card"><div class="qh"><span class="num">' + (i + 1) + '.</span><div class="qbody"><div class="qt">' + esc(it.q) + "</div>" +
+        h += '<section class="qz-card"><div class="qh"><span class="num">' + it.n + '.</span><div class="qbody"><div class="qt">' + esc(it.q) + "</div>" +
           (it.code ? "<pre><code>" + esc(it.code) + "</code></pre>" : "") +
           (it.img ? '<figure><img src="' + esc(it.img) + '" alt="Gambar soal" loading="lazy"></figure>' : "") +
           (it.q2 ? '<div class="qt">' + esc(it.q2) + "</div>" : "") +
           '<div class="qz-jwb salah"><b>Jawaban kamu:</b> ' + (r.jawab[i] === undefined ? "Tidak dijawab" : esc(s.opts[r.jawab[i]])) + "</div>" +
           '<div class="qz-jwb benar"><b>Jawaban benar:</b> ' + esc(s.opts[s.ans]) + "</div>" +
           (it.note ? '<div class="note"><b>Penjelasan:</b> ' + esc(it.note) + "</div>" : "") +
-          '<p class="meta">Nomor ' + it.n + " di daftar soal</p></div></div></section>";
+          "</div></div></section>";
       });
     } else {
       h += '<p class="empty">Luar biasa! Tidak ada jawaban yang salah.</p>';
@@ -194,15 +211,16 @@
     if (!t || !app.contains(t)) return;
     if (t.hasAttribute("data-pilih")) return pilih(Number(t.getAttribute("data-pilih")));
     if (t.hasAttribute("data-jml")) {
-      var v = t.getAttribute("data-jml"); st.jumlah = v === "semua" ? "semua" : Number(v); save("jumlah", st.jumlah);
+      st.jumlah = t.getAttribute("data-jml"); save("bagian:" + bank.key, st.jumlah);
       return gambarAwal();
     }
     var act = t.getAttribute("data-act");
     if (act === "mulai") mulai("acak");
     else if (act === "salah") mulai("salah");
-    else if (act === "lanjut") { st.run = load("cadangan:" + bank.key); gambarSoal(); }
-    else if (act === "buang") { drop("cadangan:" + bank.key); gambarAwal(); }
+    else if (act === "lanjut") { st.run = load("lanjut:" + bank.key); gambarSoal(); }
+    else if (act === "buang") { drop("lanjut:" + bank.key); gambarAwal(); }
     else if (act === "next") lanjut();
+    else if (act === "lihat") { save("lihat", !lihat()); gambarSoal(); }
     else if (act === "ulang") mulai("acak");
     else if (act === "keluar") {
       if (window.confirm("Keluar dari latihan? Progres tersimpan dan bisa dilanjutkan nanti.")) location.hash = "#/" + bank.key + "/latihan";
@@ -213,8 +231,8 @@
 
   window.renderLatihan = function (appEl, b) {
     app = appEl; bank = b;
-    var j = load("jumlah");
-    st = { jumlah: j === "semua" || typeof j === "number" ? j : 20, run: null };
+    var j = load("bagian:" + bank.key);
+    st = { jumlah: typeof j === "string" ? j : "0", run: null };
     document.title = "Latihan · " + bank.name + " · Bank Soal UT";
     app.onclick = onClick;
     if (keyHandler) document.removeEventListener("keydown", keyHandler);
