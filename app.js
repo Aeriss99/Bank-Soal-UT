@@ -177,12 +177,14 @@
   function renderEssay(bank) {
     document.title = bank.name + " · Bank Soal UT";
     var c = COURSES.filter(function (x) { return x.key === bank.key; })[0] || {};
-    var v = state.variant && bank.variants.some(function (x) { return x.id === state.variant; }) ? state.variant : bank.variants[0].id;
+    var v = state.variant && (state.variant === "G" || bank.variants.some(function (x) { return x.id === state.variant; })) ? state.variant : bank.variants[0].id;
     var h = '<a class="back" href="#/">← Semua mata kuliah</a><h1>' + esc(bank.name) + "</h1>" +
       '<p class="sub">' + esc(bank.code) + " · " + esc(metaLine(c)) + "</p>" +
       '<div class="bar"><div class="seg" role="group" aria-label="Variasi soal">' +
       bank.variants.map(function (x) { return '<button data-v="' + x.id + '" aria-pressed="' + (x.id === v) + '">Variasi ' + x.id + "</button>"; }).join("") +
-      '</div><span class="hint">Baca bagian <b>Intinya</b> dulu, jawaban lengkap ada di bawahnya.</span></div>';
+      (bank.guide ? '<button data-v="G" aria-pressed="' + (v === "G") + '">Cara Gambar</button>' : "") +
+      "</div>" + (v === "G" ? "" : '<span class="hint">Baca bagian <b>Intinya</b> dulu, jawaban lengkap ada di bawahnya.</span>') + "</div>";
+    if (v === "G") h += bank.guide + '<svg width="0" height="0" style="position:absolute"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs></svg>';
     bank.variants.forEach(function (x) {
       if (x.id !== v) return;
       h += '<p class="sub" style="margin:14px 0 0">' + esc(x.title.replace(/^Variasi [AB] — /, "")) + "</p>";
