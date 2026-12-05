@@ -19,16 +19,23 @@
   function bisaDipakai() { return bank.items.filter(function (it) { return it.a && it.o[it.a]; }); }
   function salahList() { return load("salah:" + bank.key) || []; }
 
-  // Satu soal kuis: pilihan diacak, huruf A-D disusun ulang, simpan index jawaban benar.
+  // Satu soal kuis: urutan pilihan dan huruf A-D sama dengan PDF.
   function siapkan(it) {
     var keys = HURUF.filter(function (k) { return k in it.o; });
     return { n: it.n, opts: keys.map(function (k) { return it.o[k]; }), ans: keys.indexOf(it.a) };
   }
   function itemOf(n) { return bank.items.filter(function (x) { return x.n === n; })[0]; }
 
+  // Dibagi per rentang nomor PDF: 1–20, 21–40, dst.
   function bagian(pool) {
-    var b = [];
-    for (var i = 0; i < pool.length; i += 20) b.push({ id: String(i), a: pool[i].n, z: pool[Math.min(i + 19, pool.length - 1)].n, from: i });
+    var b = [], seen = {};
+    pool.forEach(function (it) {
+      var g = Math.floor((it.n - 1) / 20);
+      if (!seen[g]) { seen[g] = { id: "n" + g, a: g * 20 + 1, z: g * 20 + 20, items: [] }; b.push(seen[g]); }
+      seen[g].items.push(it);
+    });
+    var maks = pool.length ? pool[pool.length - 1].n : 0;
+    b.forEach(function (x) { x.z = Math.min(x.z, maks); });
     return b;
   }
   function mulai(sumber) {
@@ -38,7 +45,7 @@
     else if (st.jumlah === "semua") pilihan = pool;
     else {
       var bg = bagian(pool).filter(function (x) { return x.id === String(st.jumlah); })[0] || bagian(pool)[0];
-      pilihan = pool.slice(bg.from, bg.from + 20);
+      pilihan = bg.items;
     }
     st.run = { soal: pilihan.map(siapkan), idx: 0, jawab: {}, selesai: false };
     simpanCadangan();
@@ -62,7 +69,7 @@
         '<button type="button" class="btn ghost" data-act="buang">Mulai baru</button></div></section>';
     }
     h += '<section class="qz-card">' +
-      '<ul class="qz-info"><li>Satu soal per layar, urut sesuai nomor dan huruf A–D sama dengan daftar soal.</li>' +
+      '<ul class="qz-info"><li>Satu soal per layar. Nomor dan huruf A–D sama persis dengan PDF, tidak diacak. Nomor yang dilewati adalah soal dobel yang sudah dihapus.</li>' +
       "<li>Jawaban benar sudah tampil di bawah tiap soal. Mau tes diri? Tekan <b>Sembunyikan jawaban</b>, lalu pilih jawaban untuk dicek.</li><li>Di akhir ada skor dan ringkasan soal yang salah.</li>" +
       "<li>Syarat lulus <b>" + LULUS + "%</b>.</li></ul>" +
       '<div class="lbl">Pilih nomor soal</div><div class="qz-chips" role="group" aria-label="Pilih nomor soal">';
@@ -112,7 +119,7 @@
     var h = '<div class="qz-top"><button type="button" class="qz-x" data-act="keluar" aria-label="Keluar dari latihan">✕</button>' +
       '<div class="qz-bar" role="progressbar" aria-valuemin="1" aria-valuemax="' + tot + '" aria-valuenow="' + (r.idx + 1) + '"><span style="width:' + ((r.idx + 1) / tot * 100) + '%"></span></div>' +
       '<span class="qz-pos">' + (r.idx + 1) + "/" + tot + "</span></div>" +
-      '<div class="qz-row qz-sub"><p class="meta qz-benar">Benar <span id="qz-b">' + benar + "</span> dari " + tot + "</p>" +
+      '<div class="qz-row qz-sub"><p class="meta qz-benar">Soal no. ' + r.soal[0].n + "–" + r.soal[tot - 1].n + ' · benar <span id="qz-b">' + benar + "</span></p>" +
       '<button type="button" class="linkbtn" data-act="lihat">' + (lihat() ? "Sembunyikan jawaban" : "Tampilkan jawaban") + "</button></div>" +
       '<section class="qz-card qz-soal"><div class="qz-no">No. ' + it.n + "</div>" + '<div class="qt">' + esc(it.q) + "</div>";
     if (it.code) h += "<pre><code>" + esc(it.code) + "</code></pre>";
@@ -231,8 +238,9 @@
 
   window.renderLatihan = function (appEl, b) {
     app = appEl; bank = b;
+    if (!load("nomor-pdf")) { ["pwb", "po", "avd"].forEach(function (k) { drop("salah:" + k); drop("lanjut:" + k); drop("bagian:" + k); }); save("nomor-pdf", true); }
     var j = load("bagian:" + bank.key);
-    st = { jumlah: typeof j === "string" ? j : "0", run: null };
+    st = { jumlah: typeof j === "string" && /^(n\d+|semua)$/.test(j) ? j : "n0", run: null };
     document.title = "Latihan · " + bank.name + " · Bank Soal UT";
     app.onclick = onClick;
     if (keyHandler) document.removeEventListener("keydown", keyHandler);

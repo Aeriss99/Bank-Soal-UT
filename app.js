@@ -11,7 +11,7 @@
     { key: "avd", code: "", name: "Analisis dan Visualisasi Data", total: 89, kind: "89 soal pilihan ganda · kunci dibuat dari analisis", fixed: 0, review: 2 }
   ];
 
-  var VERSION = "20261206-4"; // naikkan setiap update agar browser tidak memakai data lama
+  var VERSION = "20261206-5"; // naikkan setiap update agar browser tidak memakai data lama
   var app = document.getElementById("app");
   var state = { mode: "belajar", filter: "all", query: "", picks: {} };
 
@@ -196,7 +196,6 @@
       if (it.a) meta.push((ragu ? "Saran jawaban (belum pasti): <b>" : "Jawaban: <b>") + it.a + "</b>");
       else meta.push("Belum ada kunci pasti");
       if (it.s === "fixed" && it.pdf) meta.push("kunci PDF: " + it.pdf);
-      if (it.orig && it.orig !== it.n) meta.push("no. " + it.orig + " di PDF");
       h += '<div class="meta">' + meta.join(" · ") + "</div>";
       if (it.note) h += '<div class="note">' + esc(it.note) + "</div>";
       if (ragu) h += gemBox(mcPrompt(it));
