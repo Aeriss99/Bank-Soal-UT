@@ -174,17 +174,19 @@
   }
 
   // ---------- essay course
+  var DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs></svg>';
+
   function renderEssay(bank) {
     document.title = bank.name + " · Bank Soal UT";
     var c = COURSES.filter(function (x) { return x.key === bank.key; })[0] || {};
     var v = state.variant && (state.variant === "G" || bank.variants.some(function (x) { return x.id === state.variant; })) ? state.variant : bank.variants[0].id;
-    var h = '<a class="back" href="#/">← Semua mata kuliah</a><h1>' + esc(bank.name) + "</h1>" +
+    var h = DEFS + '<a class="back" href="#/">← Semua mata kuliah</a><h1>' + esc(bank.name) + "</h1>" +
       '<p class="sub">' + esc(bank.code) + " · " + esc(metaLine(c)) + "</p>" +
       '<div class="bar"><div class="seg" role="group" aria-label="Variasi soal">' +
       bank.variants.map(function (x) { return '<button data-v="' + x.id + '" aria-pressed="' + (x.id === v) + '">Variasi ' + x.id + "</button>"; }).join("") +
       (bank.guide ? '<button data-v="G" aria-pressed="' + (v === "G") + '">Cara Gambar</button>' : "") +
-      "</div>" + (v === "G" ? "" : '<span class="hint">Baca bagian <b>Intinya</b> dulu, jawaban lengkap ada di bawahnya.</span>') + "</div>";
-    if (v === "G") h += bank.guide + '<svg width="0" height="0" style="position:absolute"><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="currentColor"/></marker></defs></svg>';
+      "</div></div>";
+    if (v === "G") h += bank.guide;
     bank.variants.forEach(function (x) {
       if (x.id !== v) return;
       h += '<p class="sub" style="margin:14px 0 0">' + esc(x.title.replace(/^Variasi [AB] — /, "")) + "</p>";
@@ -192,10 +194,9 @@
         h += '<section class="es-card">' +
           '<div class="qh"><span class="num">' + it.n + '.</span><div class="qbody"><b>' + esc(it.judul) + '</b> <span class="meta">· ' + it.poin + " poin</span>" +
           (it.check ? ' <span class="tag review">Perlu tinjau</span>' : "") + "</div></div>" +
-          '<div class="lbl">Intinya</div><div class="ringkas">' + (it.ringkas || "") + "</div>" +
-          '<details class="es"><summary>Lihat soal lengkap</summary><div class="soal">' + esc(it.soal) + "</div></details>" +
+          '<details class="es"><summary>Lihat soal</summary><div class="soal">' + esc(it.soal) + "</div></details>" +
+          '<div class="lbl">Jawaban</div><div class="jawab">' + it.jawab + "</div>" +
           (it.check ? '<details class="es"><summary>Kenapa perlu tinjau?</summary><div class="check">' + it.check + "</div></details>" : "") +
-          '<details class="es"><summary>Lihat jawaban lengkap (gambar &amp; tabel)</summary><div class="jawab">' + it.jawab + "</div></details>" +
           "</section>";
       });
     });

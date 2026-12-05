@@ -206,3 +206,5 @@ details.es[open] > summary { color: var(--fg); }
 .hint { font-size: 13px; color: var(--muted); flex: 1 1 180px; }
 .dg { width: 100%; height: auto; max-width: 420px; display: block; margin: 8px auto; color: var(--fg); font-family: var(--font); }
 .dg text { fill: currentColor; stroke: none; }
+.jawab table td:first-child { white-space: nowrap; width: 1%; }
+.jawab h4 { margin-top: 18px; }
