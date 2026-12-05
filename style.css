@@ -194,3 +194,13 @@ details.es[open] > summary::after { content: "–"; }
   .q .qh { display: block; }
   .q .num { display: inline-block; min-width: 0; margin-right: 6px; }
 }
+
+/* essay cards */
+.es-card { padding: 20px 0 8px; border-bottom: 1px solid var(--line); }
+.ringkas { background: var(--ok-bg); border-radius: 10px; padding: 4px 14px; font-size: 15px; }
+.ringkas ul { padding-left: 18px; margin: 8px 0; }
+.ringkas li { margin: 6px 0; }
+details.es { border-bottom: 0; padding: 0; }
+details.es > summary { padding: 10px 0; color: var(--muted); font-size: 14px; }
+details.es[open] > summary { color: var(--fg); }
+.hint { font-size: 13px; color: var(--muted); flex: 1 1 180px; }

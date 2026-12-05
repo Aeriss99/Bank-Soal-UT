@@ -10,7 +10,7 @@ BANK["aps"] = {
       title: "Variasi A — Pengambilan barang dan pengembalian buku",
       items: [
         {
-          n: 1, poin: 45, judul: "DFD pengambilan barang (Context, Level 1, Level 2)",
+          n: 1, poin: 45, judul: "DFD pengambilan barang (Context, Level 1, Level 2)", ringkas: "<ul>\n<li><b>Ide utama:</b> rak dan barang diberi QR/barcode. Petugas scan rak dulu, lalu scan barang. Sistem mengecek ke DO, dan stok langsung berkurang.</li>\n<li><b>Context Diagram:</b> 1 proses (Sistem Pengambilan Barang) + 3 entitas: Pembeli, Petugas Gudang, Manager Pergudangan.</li>\n<li><b>DFD Level 1 (4 proses):</b> 1.0 Terbitkan DO → 2.0 Ambil barang (scan) → 3.0 Update stok realtime → 4.0 Buat laporan.</li>\n<li><b>DFD Level 2 (pecahan 2.0):</b> 2.1 Tampilkan picking list → 2.2 Scan rak (cek lokasi) → 2.3 Scan barang (cek item) → 2.4 Catat hasil.</li>\n<li><b>Data store:</b> D1 Pesanan, D2 DO, D3 Barang &amp; Lokasi, D4 Stok, D5 Log Pengambilan.</li>\n</ul>",
           soal: "Manager pergudangan pada sebuah perusahaan menetapkan akan mengembangkan otomasi pada sistem pengelolaan barang yang sedang berjalan dengan menerapkan penggunaan Barcode/QR Code scanner pada proses pengambilan barang yang dipesan pembeli. Pengambilan barang berdasarkan pada Delivery Order (DO) yang diterbitkan sesuai pesanan pembeli. Hal ini untuk mengurangi kesalahan lokasi pengambilan barang dan kesalahan item barang serta untuk memastikan data pada sistem ter-update secara realtime sesaat setelah barang diambil.\n\nSilahkan Anda gambarkan disertai penjelasan Data Flow Diagram (DFD) yaitu Context Diagram dan DFD level 1, DFD level 2 yang menggambarkan penerapan Barcode/QR Code scanner pada proses pengambilan barang yang dipesan pembeli!",
           jawab: `
 <h4>A. Identifikasi komponen sistem</h4>
@@ -54,7 +54,7 @@ BANK["aps"] = {
 </ul>`
         },
         {
-          n: 2, poin: 45, judul: "Bagan alir pengembalian buku",
+          n: 2, poin: 45, judul: "Bagan alir pengembalian buku", ringkas: "<ul>\n<li><b>Lajur (swimlane):</b> Anggota, Petugas, Sistem, Basis Data.</li>\n<li><b>Alur singkat:</b> scan kartu anggota → valid? → scan buku → ada data pinjam? → cek telat → kalau telat bayar denda → update status buku jadi Tersedia → cetak bukti → selesai.</li>\n<li><b>Simbol yang perlu diingat:</b> oval = mulai/selesai, persegi = proses, jajaran genjang = input scan, belah ketupat = keputusan, silinder = database, dokumen = bukti cetak.</li>\n</ul>",
           soal: "Kepala perpustakaan pada sebuah perguruan tinggi menetapkan akan mengembangkan otomasi pada sistem pengelolaan perpustakaan yang saat ini sedang berjalan. Otomasi dikembangkan menggunakan Barcode/QR Code scanner dan diterapkan pada proses pengembalian buku yang dipinjam.\n\nSilahkan Anda gambarkan Bagan Alir Sistem disertai penjelasan yang menunjukkan proses pengembalian buku yang dipinjam dengan penggunaan Barcode/QR Code scanner!",
           jawab: `
 <p>Bagan alir dibuat berlajur (swimlane) berdasarkan pelaku: Anggota, Petugas Perpustakaan, Sistem (aplikasi dan scanner), dan Basis Data. Kartu anggota dan setiap buku sudah memiliki barcode/QR Code.</p>
@@ -84,7 +84,7 @@ BANK["aps"] = {
 <p><b>Manfaat otomasi:</b> pengembalian lebih cepat tanpa input manual, data peminjaman dan status buku akurat, denda dihitung otomatis, dan ada bukti pengembalian tercetak.</p>`
         },
         {
-          n: 3, poin: 10, judul: "Strategi akuisisi sistem",
+          n: 3, poin: 10, judul: "Strategi akuisisi sistem", ringkas: "<ul>\n<li><b>Jawaban versi PDF: PAKET.</b> Alasannya, fungsi pengembalian buku itu standar, dampaknya kecil, dan sumber daya terbatas, jadi beli software jadi saja (misalnya SLiMS).</li>\n<li><b>Hati-hati, ada kemungkinan jawaban lain: OUTSOURCING.</b> Di buku Dennis, Wixom &amp; Roth, \"bukan inti bisnis\" + \"tidak punya keahlian internal\" = outsourcing.</li>\n<li><b>Cara aman:</b> tulis satu pilihan, lalu jelaskan dengan kata kunci dari soal (\"tidak berdampak besar\" dan \"keterbatasan sumber daya\").</li>\n</ul>",
           soal: "Kepala perpustakaan pada sebuah perguruan tinggi menetapkan akan mengganti sistem pengembalian buku. Sistem pengganti memiliki kemampuan otomatisasi (penggunaan Barcode/QR Code) dan akan diterapkan pada proses pengembalian buku yang dipinjam. Penggantian sub-sistem pengembalian buku pada sistem pengelolaan perpustakaan ini tidak berdampak besar namun terdapat keterbatasan sumber daya dalam pengembangannya.\n\nSilahkan Anda tentukan strategi akuisisi sistem baru yaitu pengembangan kustom atau paket (package) atau outsourcing yang sesuai dengan permasalahan di atas!",
           check: "Jawaban di PDF memilih <b>Paket</b>. Kalau dosen memakai tabel pemilihan strategi akuisisi dari buku Dennis, Wixom &amp; Roth, dua petunjuk di soal ini lebih cocok dengan <b>Outsourcing</b>. Pertama, \"tidak berdampak besar\" sama dengan kriteria <i>kebutuhan bukan inti bisnis</i>. Kedua, \"keterbatasan sumber daya dalam pengembangannya\" sama dengan kriteria <i>tidak ada pengalaman fungsional maupun teknis di internal</i>. Sebaliknya, Paket di tabel itu mensyaratkan pengalaman fungsional di internal. Paket tetap bisa dipertahankan karena pengembalian buku adalah kebutuhan umum, tetapi sebaiknya cocokkan dulu dengan modul dan jawaban diskusi/tugas Anda sebelumnya. Alternatif jawaban Outsourcing ada di bawah.",
           jawab: `
@@ -109,7 +109,7 @@ BANK["aps"] = {
       title: "Variasi B — Pengembalian buku dan pengelolaan barang",
       items: [
         {
-          n: 1, poin: 45, judul: "DFD pengembalian buku (Context, Level 1, Level 2)",
+          n: 1, poin: 45, judul: "DFD pengembalian buku (Context, Level 1, Level 2)", ringkas: "<ul>\n<li><b>Ide utama:</b> kartu anggota dan buku punya barcode/QR. Petugas scan kartu, lalu scan buku. Sistem cek data pinjam, hitung denda, dan status buku otomatis jadi Tersedia.</li>\n<li><b>Context Diagram:</b> 1 proses (Sistem Pengembalian Buku) + 3 entitas: Anggota, Petugas, Kepala Perpustakaan.</li>\n<li><b>DFD Level 1 (4 proses):</b> 1.0 Verifikasi anggota → 2.0 Proses pengembalian (scan) → 3.0 Bayar denda → 4.0 Buat laporan.</li>\n<li><b>DFD Level 2 (pecahan 2.0):</b> 2.1 Scan buku → 2.2 Cek data pinjam → 2.3 Hitung telat &amp; denda → 2.4 Update status &amp; catat.</li>\n<li><b>Data store:</b> D1 Anggota, D2 Buku, D3 Peminjaman, D4 Pengembalian &amp; Denda.</li>\n</ul>",
           soal: "Kepala perpustakaan pada sebuah perguruan tinggi menetapkan akan mengembangkan otomasi pada sistem pengelolaan perpustakaan yang saat ini sedang berjalan. Otomasi dikembangkan menggunakan Barcode/QR Code scanner dan diterapkan pada proses pengembalian buku yang dipinjam.\n\nSilahkan Anda gambarkan Data Flow Diagram (DFD) yaitu Context Diagram, DFD level 1, dan/atau DFD level 2 yang menjelaskan proses pengembalian buku yang dipinjam dengan penggunaan Barcode/QR Code scanner!",
           jawab: `
 <h4>A. Identifikasi komponen sistem</h4>
@@ -148,7 +148,7 @@ BANK["aps"] = {
 <p>Aliran masuk dan keluar proses 2.0 di level 1 sama dengan gabungan aliran di level 2, jadi DFD seimbang (balanced).</p>`
         },
         {
-          n: 2, poin: 45, judul: "Bagan alir pengeluaran barang",
+          n: 2, poin: 45, judul: "Bagan alir pengeluaran barang", ringkas: "<ul>\n<li><b>Lajur (swimlane):</b> Kurir, Petugas Gudang, Sistem, Basis Data.</li>\n<li><b>Alur singkat:</b> scan surat tugas → tampil daftar paket → ambil paket → scan resi → sesuai? (kalau tidak, kembalikan ke rak) → kurangi stok &amp; status Keluar Gudang → masih ada paket? ulangi → cetak surat jalan → serah terima ke kurir.</li>\n<li><b>Kunci:</b> setiap paket divalidasi lewat scan, jadi tidak ada salah ambil dan stok langsung ter-update.</li>\n</ul>",
           soal: "Pada sebuah perusahaan jasa pengiriman, Direktorat Operasional menetapkan akan mengembangkan otomasi pada sistem pengelolaan barang yang sedang berjalan saat ini. Otomasi dikembangkan menggunakan Barcode/QR Code scanner dan diterapkan pada proses pengeluaran barang.\n\nSilahkan Anda gambarkan Bagan Alir Sistem disertai penjelasan yang menunjukkan proses pengeluaran barang dengan penggunaan Barcode/QR Code scanner!",
           jawab: `
 <p>Bagan alir dibuat berlajur berdasarkan pelaku: Kurir, Petugas Gudang, Sistem (aplikasi dan scanner), dan Basis Data. Surat tugas/manifest dan setiap paket sudah memiliki barcode/QR Code (resi). Simbol yang dipakai sama dengan bagan alir Variasi A soal 2.</p>
@@ -167,7 +167,7 @@ BANK["aps"] = {
 <p><b>Manfaat otomasi:</b> salah ambil paket berkurang karena setiap paket divalidasi lewat scan, stok dan status paket ter-update seketika, ada jejak log petugas dan waktu, dan Direktorat Operasional bisa memantau pengeluaran barang secara realtime.</p>`
         },
         {
-          n: 3, poin: 10, judul: "Strategi akuisisi sistem",
+          n: 3, poin: 10, judul: "Strategi akuisisi sistem", ringkas: "<ul>\n<li><b>Jawaban versi PDF: PAKET.</b> Fungsi penerimaan/penempatan barang itu standar, dampaknya kecil, dan sumber daya terbatas, jadi pakai modul inventory jadi (misalnya Odoo).</li>\n<li><b>Kemungkinan jawaban lain: OUTSOURCING</b>, dengan alasan yang sama seperti Variasi A soal 3.</li>\n</ul>",
           soal: "Pada sebuah perusahaan, Manager Pergudangan menetapkan akan mengganti sistem pengelolaan barang yang mampu menerapkan otomatisasi (penggunaan Barcode/QR Code), salah satunya proses penerimaan barang. Penggantian sub-sistem penempatan barang yang dikirim oleh kantor pusat pada sistem pengelolaan barang ini tidak berdampak besar namun terdapat keterbatasan sumber daya dalam pengembangannya.\n\nSilahkan Anda tentukan strategi akuisisi sistem baru yaitu pengembangan kustom atau paket (package) atau outsourcing yang sesuai dengan permasalahan di atas!",
           check: "Catatannya sama dengan Variasi A soal 3: PDF memilih <b>Paket</b>, sedangkan tabel Dennis, Wixom &amp; Roth lebih mengarah ke <b>Outsourcing</b> (kebutuhan bukan inti dan tidak ada keahlian internal). Cocokkan dengan modul sebelum memilih.",
           jawab: `

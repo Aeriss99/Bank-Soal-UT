@@ -177,19 +177,30 @@
   function renderEssay(bank) {
     document.title = bank.name + " · Bank Soal UT";
     var c = COURSES.filter(function (x) { return x.key === bank.key; })[0] || {};
+    var v = state.variant && bank.variants.some(function (x) { return x.id === state.variant; }) ? state.variant : bank.variants[0].id;
     var h = '<a class="back" href="#/">← Semua mata kuliah</a><h1>' + esc(bank.name) + "</h1>" +
-      '<p class="sub">' + esc(bank.code) + " · " + esc(metaLine(c)) + "</p>";
-    bank.variants.forEach(function (v) {
-      h += "<h2>" + esc(v.title) + "</h2>";
-      v.items.forEach(function (it) {
-        h += '<details class="es"><summary><span class="num">' + it.n + '.</span><span>' + esc(it.judul) + ' <span class="meta">· ' + it.poin + " poin</span>" +
-          (it.check ? ' <span class="tag review">Perlu tinjau</span>' : "") + "</span></summary>" +
-          '<div class="lbl">Soal</div><div class="soal">' + esc(it.soal) + "</div>" +
-          (it.check ? '<div class="check"><strong>Hasil pengecekan:</strong> ' + it.check + "</div>" : "") +
-          '<div class="lbl">Jawaban</div><div class="jawab">' + it.jawab + "</div></details>";
+      '<p class="sub">' + esc(bank.code) + " · " + esc(metaLine(c)) + "</p>" +
+      '<div class="bar"><div class="seg" role="group" aria-label="Variasi soal">' +
+      bank.variants.map(function (x) { return '<button data-v="' + x.id + '" aria-pressed="' + (x.id === v) + '">Variasi ' + x.id + "</button>"; }).join("") +
+      '</div><span class="hint">Baca bagian <b>Intinya</b> dulu, jawaban lengkap ada di bawahnya.</span></div>';
+    bank.variants.forEach(function (x) {
+      if (x.id !== v) return;
+      h += '<p class="sub" style="margin:14px 0 0">' + esc(x.title.replace(/^Variasi [AB] — /, "")) + "</p>";
+      x.items.forEach(function (it) {
+        h += '<section class="es-card">' +
+          '<div class="qh"><span class="num">' + it.n + '.</span><div class="qbody"><b>' + esc(it.judul) + '</b> <span class="meta">· ' + it.poin + " poin</span>" +
+          (it.check ? ' <span class="tag review">Perlu tinjau</span>' : "") + "</div></div>" +
+          '<div class="lbl">Intinya</div><div class="ringkas">' + (it.ringkas || "") + "</div>" +
+          '<details class="es"><summary>Lihat soal lengkap</summary><div class="soal">' + esc(it.soal) + "</div></details>" +
+          (it.check ? '<details class="es"><summary>Kenapa perlu tinjau?</summary><div class="check">' + it.check + "</div></details>" : "") +
+          '<details class="es"><summary>Lihat jawaban lengkap (gambar &amp; tabel)</summary><div class="jawab">' + it.jawab + "</div></details>" +
+          "</section>";
       });
     });
     app.innerHTML = h;
+    app.querySelectorAll("[data-v]").forEach(function (b) {
+      b.addEventListener("click", function () { state.variant = b.getAttribute("data-v"); renderEssay(bank); });
+    });
   }
 
   // ---------- theme (auto -> terang -> gelap)
